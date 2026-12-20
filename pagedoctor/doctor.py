@@ -15,16 +15,20 @@ import json
 import re
 import sys
 import time
+from pathlib import Path
 
 from build_dataset import SYSTEM, evidence
 from run_lighthouse import LHR_DIR, run_one
+
+HF_REPO = "vedantsrivastava42/pagemedic-qwen3-1.7b"
 
 
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("url")
     parser.add_argument("--model", default="mlx-community/Qwen3-1.7B-4bit")
-    parser.add_argument("--adapter", default="pagedoctor/adapters/qwen3-1.7b-v4")
+    parser.add_argument("--adapter", default="pagedoctor/adapters/qwen3-1.7b-v4",
+                        help="local LoRA folder; if missing, the published one is downloaded from Hugging Face")
     parser.add_argument("--server", help="llama.cpp server URL (GGUF model) instead of MLX, e.g. http://localhost:8080")
     parser.add_argument("--show-evidence", action="store_true")
     args = parser.parse_args()
@@ -47,7 +51,12 @@ def main():
     else:
         from mlx_lm import generate, load  # Apple Silicon only
         from mlx_lm.sample_utils import make_sampler
-        model, tokenizer = load(args.model, adapter_path=args.adapter)
+        adapter = args.adapter
+        if not Path(adapter).exists():  # not trained on this machine: use the published adapter
+            from huggingface_hub import snapshot_download
+            print(f"Downloading the adapter from Hugging Face ({HF_REPO}) ...", file=sys.stderr)
+            adapter = str(Path(snapshot_download(HF_REPO, allow_patterns=["mlx-adapter/*"])) / "mlx-adapter")
+        model, tokenizer = load(args.model, adapter_path=adapter)
         prompt = tokenizer.apply_chat_template(
             [{"role": "system", "content": SYSTEM}, {"role": "user", "content": sheet}],
             add_generation_prompt=True, enable_thinking=False, tokenize=False)

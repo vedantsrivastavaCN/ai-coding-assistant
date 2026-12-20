@@ -240,7 +240,8 @@ cd pagedoctor
     real_20df5c6d1c real_2b552f29ab real_1045b50dae real_722e9fae80 \
     real_90522d4134 real_e91d73cd9f real_c8683f51db
 
-# 4. use it (from the repo root; ~35 s per URL: Lighthouse ~20 s, diagnosis ~10 s)
+# 4. use it (from the repo root; ~35 s per URL: Lighthouse ~20 s, diagnosis ~10 s).
+#    Skipped training? It downloads the published adapter from Hugging Face on first run.
 cd .. && .venv-mlx/bin/python pagedoctor/doctor.py https://example.com --show-evidence
 ```
 
