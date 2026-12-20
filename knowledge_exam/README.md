@@ -1,8 +1,8 @@
-# Knowledge exam: does a small model know new JavaScript and React APIs?
+# Knowledge exam: does a 1–2B model know new JavaScript and React APIs?
 
 ## The question
 
-Small models are trained on data up to a cut-off date. React 19 (Dec 2024), 19.1, 19.2 (Oct 2025)
+Models are trained on data up to a cut-off date. React 19 (Dec 2024), 19.1, 19.2 (Oct 2025)
 and the JavaScript features that reached browsers in 2023–2026 (`Object.groupBy`, Set methods,
 iterator helpers, `Float16Array`, `Temporal` …) may be missing or rare in that data.
 

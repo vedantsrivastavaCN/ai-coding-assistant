@@ -1,4 +1,4 @@
-# Page Doctor: a small local model that explains why a web page is slow
+# Page Doctor: a local model that explains why a web page is slow
 
 Lighthouse (the tool behind PageSpeed Insights) tells you *what* it measured:
 dozens of checks, numbers and warnings. Page Doctor reads that report and
