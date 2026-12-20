@@ -74,9 +74,11 @@ Then follow "Run it yourself" in [`pagedoctor/README.md`](pagedoctor/README.md) 
 
 **What you can and can't reproduce.** Everything runs from this code, but expect *similar*
 numbers, not identical ones: the docs sites and the 58 real websites change over time, Chrome
-versions differ, and Lighthouse runs vary by a few points. Training and running the models needs
-an Apple Silicon Mac (MLX). The exact data, model answers and trained adapter behind the numbers
-in the READMEs will be published separately on Hugging Face.
+versions differ, and Lighthouse runs vary by a few points. Training needs an Apple Silicon Mac (MLX);
+using the trained Page Doctor model also works on Windows and Linux (see its README). The trained model is at
+[vedantsrivastava42/pagemedic-qwen3-1.7b](https://huggingface.co/vedantsrivastava42/pagemedic-qwen3-1.7b)
+(Mac adapter + a GGUF file for Windows/Linux), and the exact data and model answers behind the
+README numbers are at [vedantsrivastava42/pagemedic-data](https://huggingface.co/datasets/vedantsrivastava42/pagemedic-data).
 
 ## Author
 

@@ -244,6 +244,34 @@ cd pagedoctor
 cd .. && .venv-mlx/bin/python pagedoctor/doctor.py https://example.com --show-evidence
 ```
 
+## Windows and Linux
+
+Training and the default MLX route need an Apple Silicon Mac. Everything else (crawl, data,
+Lighthouse, scoring, and using the trained model) works on Windows and Linux through the
+**GGUF** copy of the model and [llama.cpp](https://github.com/ggml-org/llama.cpp):
+
+```powershell
+# one-time setup (Python 3.12+, Node 22+, Chrome)
+python -m venv .venv; .venv\Scripts\pip install -r requirements.txt
+cd pagedoctor; npm install; cd ..
+winget install llama.cpp          # Linux: download a release from GitHub; Mac: brew install llama.cpp
+# download the model (1.1 GB): https://huggingface.co/vedantsrivastava42/pagemedic-qwen3-1.7b
+hf download vedantsrivastava42/pagemedic-qwen3-1.7b pagemedic-qwen3-1.7b-Q4_K_M.gguf --local-dir .
+
+# start the model (leave this window open)
+llama-server -m pagemedic-qwen3-1.7b-Q4_K_M.gguf --jinja -c 8192
+
+# in a second window: diagnose a page
+.venv\Scripts\python pagedoctor\doctor.py https://example.com --server http://localhost:8080
+# or score it on the test pages
+cd pagedoctor; ..\.venv\Scripts\python evaluate.py --server http://localhost:8080 --split test_real --name gguf
+```
+
+The GGUF file is the same trained model, compressed to 4 bits in llama.cpp's format, so a few
+answers can differ slightly from the Mac (MLX) version (on 8 real sites: 79% vs 85% problems F1,
+96% vs 92% accessibility F1; no invented file paths). To train on Windows you would need an
+NVIDIA GPU or a free Colab/Kaggle GPU; that route is not included here.
+
 ## Honest limits
 
 - The reference answers are written by rules. The model learns to match a

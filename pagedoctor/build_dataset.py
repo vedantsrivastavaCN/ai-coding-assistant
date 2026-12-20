@@ -466,7 +466,7 @@ def main():
             continue
         if path.name.endswith(".raw.json"):
             continue
-        report = json.loads(path.read_text())
+        report = json.loads(path.read_text(encoding="utf-8"))
         page_id = report["pagedoctor"]["id"]
         text, facts = evidence(report)
         answer, perf, a11y = diagnose(report, facts, text)

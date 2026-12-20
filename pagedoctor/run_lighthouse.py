@@ -17,13 +17,14 @@ import argparse
 import hashlib
 import json
 import subprocess
+import os
 import time
 from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 HERE = Path(__file__).resolve().parent
 LHR_DIR = HERE / "data" / "lhr"
-LIGHTHOUSE = HERE / "node_modules" / ".bin" / "lighthouse"
+LIGHTHOUSE = HERE / "node_modules" / ".bin" / ("lighthouse.cmd" if os.name == "nt" else "lighthouse")  # Windows needs .cmd
 DROP_AUDITS = {"screenshot-thumbnails", "final-screenshot", "full-page-screenshot",
                "script-treemap-data", "main-thread-tasks", "network-requests"}
 
@@ -49,7 +50,7 @@ def run_one(job, base_url):
     started = time.time()
     try:
         subprocess.run(cmd, check=True, timeout=180, capture_output=True)
-        report = json.loads(raw.read_text())
+        report = json.loads(raw.read_text(encoding="utf-8"))
         if report.get("runtimeError"):
             return page_id, "error: " + report["runtimeError"].get("code", "?")
         report["pagedoctor"] = {"id": page_id, "url": url, "seconds": round(time.time() - started, 1)}

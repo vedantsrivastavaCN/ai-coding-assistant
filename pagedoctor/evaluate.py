@@ -166,7 +166,7 @@ def rescore(split, name, examples, labels):
                                  "scores": row, "output": old["output"]}, ensure_ascii=False))
     path.write_text("\n".join(lines) + "\n", encoding="utf-8")
     all_path = RESULTS / split / "summary.json"
-    everything = json.loads(all_path.read_text())
+    everything = json.loads(all_path.read_text(encoding="utf-8"))
     everything[name] = everything[name] | summarize(rows)
     all_path.write_text(json.dumps(everything, indent=2))
     print(name, split, json.dumps(summarize(rows)))
@@ -174,8 +174,9 @@ def rescore(split, name, examples, labels):
 
 def main():
     parser = argparse.ArgumentParser()
-    parser.add_argument("--model", help="required unless --rescore")
+    parser.add_argument("--model", help="MLX model; required unless --rescore or --server")
     parser.add_argument("--adapter")
+    parser.add_argument("--server", help="llama.cpp server URL (GGUF model) instead of MLX")
     parser.add_argument("--name", required=True, help="label for this run, e.g. tuned-1.7b")
     parser.add_argument("--prompt", choices=["short", "full"], default="short")
     parser.add_argument("--split", default="test", help="test (synthetic) or test_real (real websites)")
@@ -197,10 +198,18 @@ def main():
     if args.rescore:
         return rescore(args.split, args.name, examples, labels)
 
+    system = FULL_PROMPT if args.prompt == "full" else SYSTEM
+    if args.server:
+        from server_model import ask
+        started, outputs = time.time(), []
+        for ex in examples:
+            outputs.append(ask(args.server, system, ex["messages"][1]["content"], args.max_tokens))
+            print(f"{len(outputs)}/{len(examples)} answered", flush=True)
+        return save(args, examples, labels, outputs, time.time() - started)
+
     from mlx_lm import batch_generate, load  # imported here so the scoring code works without MLX
 
     model, tokenizer = load(args.model, adapter_path=args.adapter)
-    system = FULL_PROMPT if args.prompt == "full" else SYSTEM
     prompts = [tokenizer.apply_chat_template(
         [{"role": "system", "content": system}, {"role": "user", "content": ex["messages"][1]["content"]}],
         add_generation_prompt=True, enable_thinking=False, tokenize=False) for ex in examples]
@@ -211,8 +220,10 @@ def main():
         result = batch_generate(model, tokenizer, prompts[i: i + args.batch], max_tokens=args.max_tokens, verbose=False)
         outputs += [re.sub(r"<think>.*?</think>", "", t, flags=re.S).strip() for t in result.texts]
         print(f"{len(outputs)}/{len(prompts)} answered", flush=True)
-    seconds = time.time() - started
+    save(args, examples, labels, outputs, time.time() - started)
 
+
+def save(args, examples, labels, outputs, seconds):
     out_dir = RESULTS / args.split
     out_dir.mkdir(parents=True, exist_ok=True)
     rows = []
@@ -222,10 +233,10 @@ def main():
             rows.append(row)
             file.write(json.dumps({"id": label["id"], "expected": {"perf": label["perf"], "a11y": label["a11y"]},
                                    "scores": row, "output": output}, ensure_ascii=False) + "\n")
-    summary = summarize(rows) | {"model": args.model, "adapter": args.adapter, "prompt": args.prompt,
+    summary = summarize(rows) | {"model": args.server or args.model, "adapter": args.adapter, "prompt": args.prompt,
                                  "seconds_per_page": round(seconds / max(len(rows), 1), 1)}
     all_path = out_dir / "summary.json"
-    everything = json.loads(all_path.read_text()) if all_path.exists() else {}
+    everything = json.loads(all_path.read_text(encoding="utf-8")) if all_path.exists() else {}
     everything[args.name] = summary
     all_path.write_text(json.dumps(everything, indent=2))
     print(json.dumps(summary, indent=2))

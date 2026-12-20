@@ -20,11 +20,11 @@ from concurrent.futures import ThreadPoolExecutor
 from pathlib import Path
 
 from evaluate import section, tags
+from run_lighthouse import LIGHTHOUSE
 
 HERE = Path(__file__).resolve().parent
 SITE, DATA = HERE / "site", HERE / "data"
 OUT = DATA / "before_after"
-LIGHTHOUSE = HERE / "node_modules" / ".bin" / "lighthouse"
 BASE = "http://localhost:8900"
 RUNS = 3
 METRICS = {"score": None, "FCP": "first-contentful-paint", "LCP": "largest-contentful-paint",
