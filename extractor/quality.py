@@ -90,9 +90,14 @@ def evaluate_quality(text: str) -> dict:
     metrics = compute_metrics(text)
     reasons = []
     
-    if not passes_length(metrics):
+    if metrics["characters"] < MIN_CHARACTERS:
         reasons.append(
             "Character count below minimum threshold."
+        )
+
+    if metrics["characters"] > MAX_CHARACTERS:
+        reasons.append(
+            "Character count above maximum threshold."
         )
     
     if not passes_word_count(metrics):

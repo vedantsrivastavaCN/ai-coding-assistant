@@ -2,10 +2,19 @@ import json
 import os
 from frontier import URLFrontier
 
-STATE_FILE = "datasets/crawl_state.json"
+from pathlib import Path
+
+STATE_DIR = Path(__file__).resolve().parent.parent / "datasets" / "state"
+
+
+def state_file(dataset_name):
+    """Each dataset keeps its own resume file, so crawls never overwrite each other."""
+    STATE_DIR.mkdir(parents=True, exist_ok=True)
+    return STATE_DIR / f"{dataset_name}.json"
 
 
 def save_state(
+    dataset_name,
     visited,
     seen_hashes,
     frontier,
@@ -18,7 +27,7 @@ def save_state(
         "frontier": list(frontier.queue),
     }
     
-    with open(STATE_FILE, "w", encoding="utf-8") as file:
+    with open(state_file(dataset_name), "w", encoding="utf-8") as file:
         json.dump(
             state,
             file,
@@ -26,15 +35,15 @@ def save_state(
             ensure_ascii=False,
         )
 
-def load_state():
-    if not os.path.exists(STATE_FILE):
+def load_state(dataset_name):
+    if not os.path.exists(state_file(dataset_name)):
         return  (set(),
                 set(),
                 URLFrontier(),
                 1
                 )
 
-    with open(STATE_FILE, "r", encoding="utf-8") as file:
+    with open(state_file(dataset_name), "r", encoding="utf-8") as file:
         state = json.load(file)
 
     visited = set(state["visited"])

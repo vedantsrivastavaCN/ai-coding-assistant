@@ -1,5 +1,8 @@
 from extractor.pipeline import extract
 from extractor.text import extract_text
+from pathlib import Path
+
+SAMPLE_PAGE = Path(__file__).parent / "fixtures" / "sample_page.html"
 
 
 def test_extract_text():
@@ -9,7 +12,7 @@ def test_extract_text():
     """
 
     with open(
-        "datasets/raw/quotes_dataset/page_000001.html",
+        SAMPLE_PAGE,
         encoding="utf-8",
     ) as file:
         html = file.read()
