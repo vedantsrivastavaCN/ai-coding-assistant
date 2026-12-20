@@ -1,0 +1,29 @@
+# LoRA fine-tune of Qwen3-1.7B (4-bit) on React + MDN API docs, for the knowledge exam.
+# Build the data first:  .venv/bin/python knowledge_exam/build_docs_sft.py
+# Run from the repo root: .venv-mlx/bin/python -m mlx_lm lora --config knowledge_exam/lora_docs_qwen3_1.7b.yaml
+model: mlx-community/Qwen3-1.7B-4bit
+data: knowledge_exam/sft            # train.jsonl / valid.jsonl in chat format
+adapter_path: knowledge_exam/adapters/docs-1.7b
+train: true
+fine_tune_type: lora
+mask_prompt: true                   # learn only the answers, not the questions
+num_layers: 16                      # add LoRA to the last 16 of 28 layers
+lora_parameters:
+  rank: 16
+  scale: 20.0
+  dropout: 0.05
+batch_size: 4
+iters: 900                          # 3,600 rows seen, about one pass over ~3,600 training rows
+learning_rate: 1.0e-4
+lr_schedule:
+  name: cosine_decay
+  warmup: 30
+  arguments: [1.0e-4, 900, 1.0e-6]
+optimizer: adamw
+max_seq_length: 1024                # longest row is ~410 tokens
+grad_checkpoint: true
+steps_per_report: 10
+steps_per_eval: 300
+val_batches: 10
+save_every: 300
+seed: 42

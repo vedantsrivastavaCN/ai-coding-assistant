@@ -1,4 +1,7 @@
 from extractor.pipeline import process_html
+from pathlib import Path
+
+SAMPLE_PAGE = Path(__file__).parent / "fixtures" / "sample_page.html"
 
 
 def test_process_html():
@@ -8,7 +11,7 @@ def test_process_html():
     """
 
     with open(
-        "datasets/raw/quotes_dataset/page_000001.html",
+        SAMPLE_PAGE,
         encoding="utf-8",
     ) as file:
         html = file.read()

@@ -1,0 +1,6 @@
+# Model training and inference (Apple Silicon only). Install into a separate venv:
+#   python3 -m venv .venv-mlx && .venv-mlx/bin/pip install -r requirements-mlx.txt
+mlx==0.33.0
+mlx-lm==0.32.2
+mlx-metal==0.33.0
+transformers==5.27.1

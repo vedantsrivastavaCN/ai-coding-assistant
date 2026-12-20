@@ -1,0 +1,9 @@
+{
+  "name": "pagedoctor",
+  "private": true,
+  "description": "Node tools for Page Doctor: Lighthouse runs and critical-CSS inlining",
+  "dependencies": {
+    "beasties": "0.5.7",
+    "lighthouse": "13.9.1"
+  }
+}

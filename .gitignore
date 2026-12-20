@@ -42,3 +42,30 @@ runs/
 
 # Hugging Face cache
 .cache/
+
+# MLX venv
+.venv-mlx/
+
+# Overnight run logs and local tools
+logs/
+pagedoctor/node_modules/
+pagedoctor/adapters/
+pagedoctor/site/
+pagedoctor/data/lhr/
+pagedoctor/results_oldkey/
+pagedoctor/data/sft_v*/
+pagedoctor/data/real_before_after/
+
+# Local-only: MLX adapters for the knowledge exam, proxy venv
+knowledge_exam/adapters/
+.venv-mitm/
+
+# Files the scripts or npm generate (data, model answers, results, lock file). Kept on disk, never in git;
+# published separately as a Hugging Face dataset.
+pagedoctor/data/*
+!pagedoctor/data/real_urls.txt
+pagedoctor/results/
+knowledge_exam/exam.jsonl
+knowledge_exam/sft/
+knowledge_exam/results/
+pagedoctor/package-lock.json
