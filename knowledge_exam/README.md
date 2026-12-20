@@ -124,7 +124,7 @@ using it in code, so this measures recall of names, not coding skill.
 Run these when the machine is otherwise idle (each takes a few minutes on an M-series Mac):
 
 ```bash
-cd ~/Developer/WEB\ DEV/DUMPS/ai-coding-assistant
+cd ai-coding-assistant   # the repo root
 .venv/bin/python knowledge_exam/build_exam.py
 for m in mlx-community/Qwen3-1.7B-4bit mlx-community/Qwen3-4B-4bit mlx-community/Qwen2.5-Coder-1.5B-Instruct-4bit; do
   for mode in closed rag; do
