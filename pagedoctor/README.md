@@ -203,8 +203,9 @@ worse. It lost one big win (apple.com) to a blended file path.
 ## Run it yourself
 
 ```bash
-# 0. one-time setup (Node 22+, Chrome installed)
+# 0. one-time setup (Node 22+, Chrome installed). First crawl mdn_webdev: see "Get the docs data" in the main README
 cd pagedoctor && npm install && cd ..
+python3 -m venv .venv-mitm && .venv-mitm/bin/pip install mitmproxy==12.3.2 pillow==13.0.0   # only for the real-site before/after test
 python3 -m venv .venv-mlx && .venv-mlx/bin/pip install -r requirements-mlx.txt
 
 # 1. data (about 1 hour on an M2 laptop)

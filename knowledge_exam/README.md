@@ -81,6 +81,8 @@ of the first line of the reply. Anything else counts as wrong.
 
 ## How to run
 
+First crawl `react_docs` and `mdn_js`: see "Get the docs data" in the [main README](../README.md).
+
 ```bash
 # 1. Build the exam + corpus (crawler venv; re-run after any new crawl)
 .venv/bin/python knowledge_exam/build_exam.py
