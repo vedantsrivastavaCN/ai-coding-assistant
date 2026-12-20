@@ -40,6 +40,7 @@ def slim(report):
 
 def run_one(job, base_url):
     page_id, url = job["id"], job.get("url") or base_url + job["path"]
+    LHR_DIR.mkdir(parents=True, exist_ok=True)  # missing in a fresh clone (generated data isn't in git)
     out = LHR_DIR / f"{page_id}.json"
     if out.exists():
         return page_id, "skipped"
