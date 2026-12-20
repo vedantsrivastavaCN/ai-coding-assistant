@@ -234,7 +234,11 @@ cd pagedoctor
 
 # before/after: synthetic pages (serve_site.py running), then real sites (needs mitmproxy + pillow in .venv-mitm)
 ../.venv/bin/python before_after.py --count 20 --name tuned-1.7b-v4 --tag _v4
-../.venv-mlx/bin/python real_before_after.py --tag _v4 --adapter adapters/qwen3-1.7b-v4 --sites real_072314d454 real_2081699b18
+# the 11 sites in the results table (the ids are a hash of each URL, so they match on any machine)
+../.venv-mlx/bin/python real_before_after.py --tag _v4 --sites \
+    real_072314d454 real_12b8823c60 real_1ab11d99cb real_2081699b18 \
+    real_20df5c6d1c real_2b552f29ab real_1045b50dae real_722e9fae80 \
+    real_90522d4134 real_e91d73cd9f real_c8683f51db
 
 # 4. use it (from the repo root; ~35 s per URL: Lighthouse ~20 s, diagnosis ~10 s)
 cd .. && .venv-mlx/bin/python pagedoctor/doctor.py https://example.com --show-evidence

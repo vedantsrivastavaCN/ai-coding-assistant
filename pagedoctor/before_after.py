@@ -126,7 +126,7 @@ def median_of(runs):
 def main():
     parser = argparse.ArgumentParser()
     parser.add_argument("--count", type=int, default=20)
-    parser.add_argument("--name", default="tuned-1.7b-v3", help="which saved model run to follow")
+    parser.add_argument("--name", default="tuned-1.7b-v4", help="which saved model run to follow")
     parser.add_argument("--seed", type=int, default=0)
     parser.add_argument("--tag", default="", help="suffix for this run's 'after' files and results, e.g. _v4")
     args = parser.parse_args()

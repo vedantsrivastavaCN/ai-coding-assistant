@@ -129,7 +129,7 @@ def main():
     parser.add_argument("--sites", nargs="+", required=True, help="ids from data/sft/test_real (real_...)")
     parser.add_argument("--runs", type=int, default=3)
     parser.add_argument("--port", type=int, default=8899)
-    parser.add_argument("--adapter", default=str(HERE / "adapters" / "qwen3-1.7b-v3"))
+    parser.add_argument("--adapter", default=str(HERE / "adapters" / "qwen3-1.7b-v4"))
     parser.add_argument("--tag", default="", help="suffix for this model's diagnosis, fixes and 'after' runs, e.g. _v4")
     args = parser.parse_args()
 
